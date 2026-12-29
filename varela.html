@@ -65,7 +65,7 @@ function panelHtml(cat, width){
   return '<div style="width:'+width+'px;display:flex;flex-direction:column;border-radius:22px;border:3px solid '+th.glow+';background:linear-gradient(170deg,rgba(7,46,94,0.94),rgba(4,24,62,0.94));box-shadow:0 18px 46px rgba(3,36,80,.45);overflow:hidden;">'
     + '<div style="padding:18px 26px 14px;background:linear-gradient(90deg,'+th.soft+',rgba(255,255,255,0));border-bottom:1px solid '+th.glow+';display:flex;align-items:center;justify-content:space-between;">'
       + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:34px;letter-spacing:3px;background:linear-gradient(180deg,'+th.c1+','+th.c2+');-webkit-background-clip:text;background-clip:text;color:transparent;">'+cat.key.toUpperCase()+'</div>'
-      + '<div style="text-align:right;font-family:Poppins,sans-serif;font-size:20px;color:#EAF6FF;">'+prem+'<div style="font-size:13px;letter-spacing:1.5px;color:#9FC6E0;margin-top:2px;">EN CRÉDITOS NO REDIMIBLES'+(cat.pozo?' · * POZO ACUMULADO':'')+'</div></div>'
+      + '<div style="text-align:right;font-family:Poppins,sans-serif;font-size:20px;color:#EAF6FF;">'+prem+'<div style="font-size:13px;letter-spacing:1.5px;color:#9FC6E0;margin-top:2px;">EN CRÉDITOS PROMOCIONALES'+(cat.pozo?' · * POZO ACUMULADO':'')+'</div></div>'
     + '</div>'
     + '<div style="display:grid;grid-template-columns:50px minmax(0,1fr) 90px 120px 150px;column-gap:12px;padding:12px 16px 6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;letter-spacing:1.5px;color:#9FC6E0;"><div>#</div><div>SOCIO</div><div>DNI</div><div style="text-align:right;">PUNTOS</div><div style="text-align:right;">PREMIO</div></div>'
     + '<div style="flex:1;display:flex;flex-direction:column;gap:6px;padding:0 14px 16px;min-height:0;">'+(cat.rows.length ? rows : empty)+'</div>'
@@ -147,7 +147,7 @@ function winnersOverlay(){
     + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:58px;line-height:1.05;background:'+GOLD+';-webkit-background-clip:text;background-clip:text;color:transparent;">CAMINO A LA PLAYA</div>'
     + '<div style="font-size:18px;color:#B8DCF0;margin:6px 0 26px;">Sala '+CFG.sala+' · Sorteo '+CFG.n+' de '+CFG.total+' · '+CFG.fechaTxt+' · Resultado final</div>'
     + '<div style="display:flex;text-align:left;">'+groups+'</div>'
-    + '<div style="margin-top:22px;font-size:15px;color:#9FC6E0;">Premios en créditos no redimibles.'+(CFG.cats.some(function(c){return c.pozo;})?' * Incluye pozo acumulado de la semana anterior.':'')+'</div></div>';
+    + '<div style="margin-top:22px;font-size:15px;color:#9FC6E0;">Premios en créditos promocionales.'+(CFG.cats.some(function(c){return c.pozo;})?' * Incluye pozo acumulado de la semana anterior.':'')+'</div></div>';
   document.getElementById('mockup').appendChild(ov);
 }
 function closingOverlay(){
@@ -178,7 +178,7 @@ function nextOverlay(){
     + '<div style="display:flex;justify-content:center;gap:22px;margin-bottom:26px;">'+box('cdD','DÍAS')+box('cdH','HORAS')+box('cdM','MINUTOS')+'</div>'
     + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;letter-spacing:4px;color:#FFE0A8;margin-bottom:14px;">PREMIOS A DISPOSICIÓN</div>'
     + '<div style="display:flex;text-align:left;">'+groups+'</div>'
-    + '<div style="margin-top:20px;font-size:17px;color:#9FC6E0;line-height:1.5;">Premios en créditos no redimibles.'+(CFG.cats.some(function(c){return c.pozo;})?' * Incluye pozo acumulado de sorteos anteriores.':'')+'<br>El contador de puntos arranca el '+CFG.fechaTxt+' a las 12:00 hs y cierra a las 21:00 hs. '+(CFG.n < CFG.total ? 'Si el ganador no está presente en sala, el premio se acumula para el martes siguiente.' : 'Último sorteo: el premio se entrega sí o sí.')+'</div></div>';
+    + '<div style="margin-top:20px;font-size:17px;color:#9FC6E0;line-height:1.5;">Premios en créditos promocionales.'+(CFG.cats.some(function(c){return c.pozo;})?' * Incluye pozo acumulado de sorteos anteriores.':'')+'<br>El contador de puntos arranca el '+CFG.fechaTxt+' a las 12:00 hs y cierra a las 21:00 hs. '+(CFG.n < CFG.total ? 'Si el ganador no está presente en sala, el premio se acumula para el martes siguiente.' : 'Último sorteo: el premio se entrega sí o sí.')+'</div></div>';
   document.getElementById('mockup').appendChild(ov);
 }
 function nextTick(){
