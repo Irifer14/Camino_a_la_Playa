@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0}
-  html,body{height:100%;width:100%;overflow:hidden;background:#07163d}
+  html,body{height:100%;width:100%;overflow:hidden;background:#0A5BB8}
   #stage{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
   #mockup{width:1920px;height:1080px;flex-shrink:0;position:relative}
   @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
@@ -28,8 +28,8 @@ const fmt = n => n.toLocaleString('es-AR');
 const money = n => '$' + n.toLocaleString('es-AR');
 const GOLD = 'linear-gradient(180deg,#FFF6D6 0%,#FFD47A 40%,#F0912E 58%,#FFD47A 78%,#FFF1C9 100%)';
 const THEME = {
-  'Oro':     { c1:'#FFF3CF', c2:'#D79A1E', ink:'#3A2400', glow:'rgba(255,196,92,0.55)', soft:'rgba(255,196,92,0.16)', tint:'#FFD98A' },
-  'Clásico': { c1:'#DFFBF7', c2:'#1F9E96', ink:'#06302E', glow:'rgba(64,220,205,0.50)', soft:'rgba(64,220,205,0.15)', tint:'#8FEFE4' }
+  'Oro':     { c1:'#FFE9B5', c2:'#F08A1C', ink:'#3A2400', glow:'rgba(247,148,29,0.68)', soft:'rgba(247,148,29,0.20)', tint:'#FFC46B' },
+  'Clásico': { c1:'#CFFBF5', c2:'#12A7B8', ink:'#06302E', glow:'rgba(45,205,222,0.60)', soft:'rgba(45,205,222,0.18)', tint:'#7FEAF2' }
 };
 const MED = [ ['#FFE9B8','#C9861A','#3A2400'], ['#E7EEF5','#AEBEC9','#26333C'] ];
 const PALM = '<path d="M96 260 C 96 200 88 150 70 110 L 92 104 C 108 150 112 205 112 260 Z"/>'
@@ -62,7 +62,7 @@ function panelHtml(cat, width){
   const empty = '<div style="position:relative;display:flex;flex-direction:column;gap:6px;">'+ghost
     + '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><div style="background:rgba(7,22,61,0.92);border:1px solid '+th.glow+';border-radius:16px;padding:22px 40px;text-align:center;font-family:Poppins,sans-serif;font-size:26px;line-height:1.45;color:#EAF6FF;">'+msg+'</div></div></div>';
   const prem = cat.premios.map((p,i) => '<span style="display:inline-block;margin:0 8px;"><span style="opacity:.75;">'+(i+1)+'°</span> <b>'+money(p)+(cat.pozo?'*':'')+'</b></span>').join('');
-  return '<div style="width:'+width+'px;display:flex;flex-direction:column;border-radius:22px;border:2px solid '+th.glow+';background:linear-gradient(170deg,rgba(8,40,78,0.84),rgba(5,16,45,0.80));box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden;">'
+  return '<div style="width:'+width+'px;display:flex;flex-direction:column;border-radius:22px;border:3px solid '+th.glow+';background:linear-gradient(170deg,rgba(7,46,94,0.94),rgba(4,24,62,0.94));box-shadow:0 18px 46px rgba(3,36,80,.45);overflow:hidden;">'
     + '<div style="padding:18px 26px 14px;background:linear-gradient(90deg,'+th.soft+',rgba(255,255,255,0));border-bottom:1px solid '+th.glow+';display:flex;align-items:center;justify-content:space-between;">'
       + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:34px;letter-spacing:3px;background:linear-gradient(180deg,'+th.c1+','+th.c2+');-webkit-background-clip:text;background-clip:text;color:transparent;">'+cat.key.toUpperCase()+'</div>'
       + '<div style="text-align:right;font-family:Poppins,sans-serif;font-size:20px;color:#EAF6FF;">'+prem+'<div style="font-size:13px;letter-spacing:1.5px;color:#9FC6E0;margin-top:2px;">EN CRÉDITOS NO REDIMIBLES'+(cat.pozo?' · * POZO ACUMULADO':'')+'</div></div>'
@@ -75,31 +75,36 @@ function build(){
   const two = CFG.cats.length > 1;
   const panels = CFG.cats.map(c => panelHtml(c, two ? 838 : 1180)).join('');
   const label = CFG.fase === 'wait' ? 'COMIENZA EN' : (CFG.fase === 'live' ? 'FINALIZA EN' : 'SORTEO');
-  return '<div style="width:1920px;height:1080px;position:relative;overflow:hidden;background:radial-gradient(128% 100% at 50% -6%,#FF9A58 0%,#F4683F 13%,#C6426E 28%,#7E3691 44%,#39308A 60%,#1C2A66 76%,#0E1C49 91%,#07163d 100%);font-family:Poppins,sans-serif;color:#EAF6FF;">'
-    + '<div style="position:absolute;top:-300px;left:50%;transform:translateX(-50%);width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,rgba(255,232,170,0.30),rgba(255,190,110,0.08) 44%,rgba(255,200,120,0) 66%);"></div>'
-    + '<div style="position:absolute;left:0;top:0;width:1920px;height:520px;background:linear-gradient(180deg,rgba(4,10,34,0.62) 0%,rgba(4,10,34,0.30) 42%,rgba(4,10,34,0) 100%);"></div>'
-    + '<svg style="position:absolute;left:0;bottom:0;opacity:.32" width="1920" height="330" viewBox="0 0 1920 330" preserveAspectRatio="none"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FE6D4"/><stop offset="1" stop-color="#07306B"/></linearGradient></defs>'
-      + '<path d="M0 330 L0 168 Q 160 128 320 168 T 640 168 T 960 168 T 1280 168 T 1600 168 T 1920 168 L1920 330 Z" fill="url(#sea)"/>'
-      + '<path d="M0 330 L0 236 Q 200 202 400 236 T 800 236 T 1200 236 T 1600 236 T 1920 236 L1920 330 Z" fill="#06224F" opacity=".55"/></svg>'
-    + '<svg style="position:absolute;left:0;top:0;opacity:.55;pointer-events:none" width="1920" height="1080" viewBox="0 0 1920 1080">'
-      + '<g fill="#05163a" transform="translate(28,792) scale(1.02)">'+PALM+'</g>'
-      + '<g fill="#05163a" transform="translate(1892,792) scale(-1.02,1.02)">'+PALM+'</g></svg>'
+  return '<div style="width:1920px;height:1080px;position:relative;overflow:hidden;background:linear-gradient(180deg,#0A57BE 0%,#1E7AD6 10%,#49A2E6 20%,#88CBF1 29%,#C2E6F8 35%,#E4F4FA 37.5%,#5BE3DF 40%,#1EC2D8 46%,#11A0C6 52%,#0D80AE 57%,#F3DEBC 59%,#ECD2A6 72%,#DEBD8B 100%);font-family:Poppins,sans-serif;color:#EAF6FF;">'
+    + '<div style="position:absolute;top:-430px;left:50%;transform:translateX(-50%);width:1300px;height:1300px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,224,0.62),rgba(255,236,170,0.22) 38%,rgba(255,236,170,0) 62%);"></div>'
+    + '<div style="position:absolute;left:0;top:0;width:1920px;height:300px;background:linear-gradient(180deg,rgba(3,42,96,0.30) 0%,rgba(3,42,96,0.10) 55%,rgba(3,42,96,0) 100%);"></div>'
+    + '<svg style="position:absolute;left:0;top:0;pointer-events:none" width="1920" height="1080" viewBox="0 0 1920 1080" preserveAspectRatio="none">'
+      + '<path d="M0 470 Q 240 458 480 470 T 960 470 T 1440 470 T 1920 470" fill="none" stroke="#DFF8FB" stroke-width="5" opacity=".45"/>'
+      + '<path d="M0 520 Q 300 506 600 520 T 1200 520 T 1920 520" fill="none" stroke="#DFF8FB" stroke-width="6" opacity=".35"/>'
+      + '<path d="M0 578 Q 260 562 520 578 T 1040 578 T 1560 578 T 1920 578" fill="none" stroke="#FFFFFF" stroke-width="7" opacity=".30"/>'
+      + '<path d="M0 614 Q 240 596 480 616 T 960 616 T 1440 616 T 1920 612 L1920 648 L0 648 Z" fill="#FFFFFF" opacity=".62"/></svg>'
+    + '<svg style="position:absolute;left:0;top:0;pointer-events:none" width="1920" height="1080" viewBox="0 0 1920 1080">'
+      + '<g fill="#0F6B4A" opacity=".88" transform="translate(30,760) scale(1.12)">'+PALM+'</g>'
+      + '<g fill="#0F6B4A" opacity=".88" transform="translate(1890,760) scale(-1.12,1.12)">'+PALM+'</g></svg>'
     + '<div style="position:relative;display:flex;flex-direction:column;height:100%;padding:36px 64px 34px;">'
       + '<div style="display:flex;align-items:center;justify-content:space-between;">'
         + '<img src="'+LOGO+'" style="height:66px;width:auto;" alt="Slots!">'
         + '<div style="display:flex;align-items:center;gap:20px;">'
-          + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;letter-spacing:2px;color:#FFE0A8;">SALA '+CFG.sala.toUpperCase()+' · SORTEO '+CFG.n+' DE '+CFG.total+'</div>'
-          + (CFG.fase === 'live' ? '<div style="display:flex;align-items:center;gap:10px;background:rgba(6,16,44,0.62);border:1px solid rgba(255,255,255,0.22);padding:7px 17px;border-radius:999px;"><div style="width:10px;height:10px;border-radius:50%;background:#FC0600;animation:pulseDot 1.4s ease-in-out infinite;"></div><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;">EN VIVO</div></div>' : '')
+          + '<div style="background:#072E5E;border:3px solid #F7941D;border-radius:999px;padding:9px 26px;box-shadow:0 6px 18px rgba(3,36,80,.35);font-family:Montserrat,sans-serif;font-weight:800;font-size:19px;letter-spacing:2px;color:#FFE44D;">SALA '+CFG.sala.toUpperCase()+' · SORTEO '+CFG.n+' DE '+CFG.total+'</div>'
+          + (CFG.fase === 'live' ? '<div style="display:flex;align-items:center;gap:10px;background:#072E5E;border:3px solid #F7941D;padding:7px 19px;border-radius:999px;box-shadow:0 6px 18px rgba(3,36,80,.35);"><div style="width:10px;height:10px;border-radius:50%;background:#FC0600;animation:pulseDot 1.4s ease-in-out infinite;"></div><div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;">EN VIVO</div></div>' : '')
         + '</div>'
       + '</div>'
       + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;">'
         + '<div>'
-          + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:88px;line-height:.95;letter-spacing:2px;white-space:nowrap;background:'+GOLD+';-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,32,0,.85)) drop-shadow(0 12px 30px rgba(0,0,0,.65));">CAMINO A LA PLAYA</div>'
-          + '<div style="margin-top:16px;font-size:20px;font-weight:500;color:#CDE8F8;">Sorteo '+CFG.fechaTxt+' · cierra 21:00 hs · puntos jugados en slots de sala regular de 12:00 a 21:00 hs · actualización automática</div>'
-          + (CFG.n < CFG.total ? '<div style="margin-top:6px;font-size:18px;font-weight:600;color:#FFD98A;">Si el ganador no está presente en sala, el premio se acumula para el martes siguiente.</div>' : '<div style="margin-top:6px;font-size:18px;font-weight:600;color:#FFD98A;">Último sorteo: el premio se entrega sí o sí.</div>')
+          + '<div style="display:inline-block;">'
+            + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:84px;line-height:.95;letter-spacing:2px;white-space:nowrap;background:linear-gradient(180deg,#FFE3A6 0%,#FBA82E 44%,#EE7514 64%,#FFC979 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #9E3A06) drop-shadow(0 14px 26px rgba(2,36,80,.45));">CAMINO A LA PLAYA</div>'
+            + '<div style="height:9px;margin-top:7px;background-image:radial-gradient(circle,#FFF6D6 0 3px,rgba(255,246,214,0) 3.6px);background-size:27px 9px;filter:drop-shadow(0 0 7px rgba(255,190,70,.95));"></div>'
+          + '</div>'
+          + '<div style="margin-top:10px;font-size:20px;font-weight:600;color:#FFFFFF;text-shadow:0 2px 7px rgba(3,38,82,.85);">Sorteo '+CFG.fechaTxt+' · cierra 21:00 hs · puntos jugados en slots de sala regular de 12:00 a 21:00 hs · actualización automática</div>'
+          + (CFG.n < CFG.total ? '<div style="margin-top:6px;font-size:18px;font-weight:700;color:#FFE44D;text-shadow:0 2px 7px rgba(3,38,82,.9);">Si el ganador no está presente en sala, el premio se acumula para el martes siguiente.</div>' : '<div style="margin-top:6px;font-size:18px;font-weight:700;color:#FFE44D;text-shadow:0 2px 7px rgba(3,38,82,.9);">Último sorteo: el premio se entrega sí o sí.</div>')
         + '</div>'
-        + '<div style="background:linear-gradient(160deg,rgba(10,44,86,.85),rgba(6,18,48,.65));border:1px solid rgba(255,200,120,.55);box-shadow:0 8px 22px rgba(0,0,0,.4);border-radius:18px;padding:13px 30px;min-width:260px;text-align:center;">'
-          + '<div style="font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;color:#FFC98A;">'+label+'</div>'
+        + '<div style="background:#072E5E;border:3px solid #F7941D;box-shadow:0 10px 26px rgba(3,36,80,.45);border-radius:22px;padding:13px 30px;min-width:260px;text-align:center;">'
+          + '<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;letter-spacing:2px;color:#FFE44D;">'+label+'</div>'
           + '<div id="cdVal" style="font-family:Montserrat,sans-serif;font-weight:900;font-size:40px;margin-top:2px;color:#fff;">--</div>'
         + '</div>'
       + '</div>'
@@ -136,8 +141,8 @@ function winnersOverlay(){
     return '<div style="flex:1;"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;letter-spacing:4px;margin-bottom:12px;background:linear-gradient(180deg,'+th.c1+','+th.c2+');-webkit-background-clip:text;background-clip:text;color:transparent;">'+c.key.toUpperCase()+'</div><div style="display:flex;gap:18px;">'+body+'</div></div>';
   }).join('<div style="width:2px;background:rgba(255,200,120,.3);margin:0 14px;"></div>');
   const ov = document.createElement('div');
-  ov.style.cssText = 'position:absolute;inset:0;background:rgba(3,10,30,0.80);display:flex;align-items:center;justify-content:center;z-index:60;';
-  ov.innerHTML = '<div style="width:'+(CFG.cats.length>1?1640:1000)+'px;background:linear-gradient(160deg,#0a2c56,#061230);border:3px solid #FFC87A;border-radius:26px;padding:34px 44px;font-family:Poppins,sans-serif;color:#EAF6FF;box-shadow:0 24px 90px rgba(0,0,0,.7);text-align:center;">'
+  ov.style.cssText = 'position:absolute;inset:0;background:rgba(5,42,92,0.82);display:flex;align-items:center;justify-content:center;z-index:60;';
+  ov.innerHTML = '<div style="width:'+(CFG.cats.length>1?1640:1000)+'px;background:linear-gradient(160deg,#0B4D8F,#05224C);border:3px solid #F7941D;border-radius:26px;padding:34px 44px;font-family:Poppins,sans-serif;color:#EAF6FF;box-shadow:0 24px 90px rgba(0,0,0,.7);text-align:center;">'
     + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;letter-spacing:7px;color:#FFC87A;">GANADORES</div>'
     + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:58px;line-height:1.05;background:'+GOLD+';-webkit-background-clip:text;background-clip:text;color:transparent;">CAMINO A LA PLAYA</div>'
     + '<div style="font-size:18px;color:#B8DCF0;margin:6px 0 26px;">Sala '+CFG.sala+' · Sorteo '+CFG.n+' de '+CFG.total+' · '+CFG.fechaTxt+' · Resultado final</div>'
@@ -148,7 +153,7 @@ function winnersOverlay(){
 function closingOverlay(){
   if (document.getElementById('closingOv')) return;
   const ov = document.createElement('div'); ov.id = 'closingOv';
-  ov.style.cssText = 'position:absolute;inset:0;background:rgba(3,10,30,0.84);display:flex;align-items:center;justify-content:center;z-index:70;text-align:center;';
+  ov.style.cssText = 'position:absolute;inset:0;background:rgba(5,42,92,0.86);display:flex;align-items:center;justify-content:center;z-index:70;text-align:center;';
   ov.innerHTML = '<div><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:22px;letter-spacing:7px;color:#FFC87A;">SORTEO CERRADO</div>'
     + '<div style="margin-top:14px;font-family:Montserrat,sans-serif;font-weight:900;font-size:72px;background:'+GOLD+';-webkit-background-clip:text;background-clip:text;color:transparent;">CAMINO A LA PLAYA</div>'
     + '<div style="margin-top:22px;font-family:Poppins,sans-serif;font-weight:600;font-size:28px;color:#EAF6FF;">Calculando ganadores…</div></div>';
@@ -162,11 +167,11 @@ function nextOverlay(){
       + '<div style="margin-top:8px;font-family:Montserrat,sans-serif;font-weight:900;font-size:'+(CFG.cats.length>1?'38':'46')+'px;background:'+GOLD+';-webkit-background-clip:text;background-clip:text;color:transparent;">'+money(p)+(c.pozo?'*':'')+'</div></div>').join('');
     return '<div style="flex:1;"><div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:28px;letter-spacing:4px;margin-bottom:12px;background:linear-gradient(180deg,'+th.c1+','+th.c2+');-webkit-background-clip:text;background-clip:text;color:transparent;">'+c.key.toUpperCase()+'</div><div style="display:flex;gap:18px;">'+cards+'</div></div>';
   }).join('<div style="width:2px;background:rgba(255,200,120,.3);margin:0 14px;"></div>');
-  const box = function(id, lab){ return '<div style="min-width:170px;background:linear-gradient(160deg,rgba(10,44,86,.9),rgba(6,18,48,.7));border:1px solid rgba(255,200,120,.55);border-radius:18px;padding:14px 18px;"><div id="'+id+'" style="font-family:Montserrat,sans-serif;font-weight:900;font-size:72px;line-height:1;color:#fff;">--</div><div style="margin-top:6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;letter-spacing:3px;color:#FFC98A;">'+lab+'</div></div>'; };
+  const box = function(id, lab){ return '<div style="min-width:170px;background:#072E5E;border:3px solid #F7941D;border-radius:20px;padding:14px 18px;"><div id="'+id+'" style="font-family:Montserrat,sans-serif;font-weight:900;font-size:72px;line-height:1;color:#fff;">--</div><div style="margin-top:6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;letter-spacing:3px;color:#FFC98A;">'+lab+'</div></div>'; };
   const ov = document.createElement('div');
   ov.id = 'nextOv';
-  ov.style.cssText = 'position:absolute;inset:0;background:rgba(3,10,30,0.86);display:flex;align-items:center;justify-content:center;z-index:60;';
-  ov.innerHTML = '<div style="width:'+(CFG.cats.length>1?1640:1000)+'px;background:linear-gradient(160deg,#0a2c56,#061230);border:3px solid #FFC87A;border-radius:26px;padding:32px 44px;font-family:Poppins,sans-serif;color:#EAF6FF;box-shadow:0 24px 90px rgba(0,0,0,.7);text-align:center;">'
+  ov.style.cssText = 'position:absolute;inset:0;background:rgba(5,42,92,0.88);display:flex;align-items:center;justify-content:center;z-index:60;';
+  ov.innerHTML = '<div style="width:'+(CFG.cats.length>1?1640:1000)+'px;background:linear-gradient(160deg,#0B4D8F,#05224C);border:3px solid #F7941D;border-radius:26px;padding:32px 44px;font-family:Poppins,sans-serif;color:#EAF6FF;box-shadow:0 24px 90px rgba(0,0,0,.7);text-align:center;">'
     + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:24px;letter-spacing:7px;color:#FFC87A;">PRÓXIMO SORTEO</div>'
     + '<div style="font-family:Montserrat,sans-serif;font-weight:900;font-size:58px;line-height:1.05;background:'+GOLD+';-webkit-background-clip:text;background-clip:text;color:transparent;">CAMINO A LA PLAYA</div>'
     + '<div style="font-size:20px;color:#B8DCF0;margin:6px 0 22px;">Sala '+CFG.sala+' · Sorteo '+CFG.n+' de '+CFG.total+' · '+CFG.fechaTxt+' · 21:00 hs</div>'
