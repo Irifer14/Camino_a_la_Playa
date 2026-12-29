@@ -197,7 +197,7 @@ if (CFG.fase === 'live') setInterval(async function(){
   if (Date.now() < FIN_MS) return;
   try { const t = await (await fetch(location.pathname + '?cb=' + Date.now(), {cache:'no-store'})).text();
         if (t.indexOf('name="playa-fase" content="final"') > -1) location.replace(location.pathname + '?cb=' + Date.now()); } catch (e) {}
-}, 10000);
+}, 5000);
 </script>
 </body>
 </html>
