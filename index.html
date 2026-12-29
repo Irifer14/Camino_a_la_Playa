@@ -1,16 +1,43 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Camino a la playa - Enero 2027</title>
 <style>
 *{box-sizing:border-box;margin:0}
 body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(128% 100% at 50% -8%,#FFD79A 0%,#FFA75C 14%,#F4683F 27%,#C6426E 43%,#6E3A96 60%,#2B3184 77%,#13204F 91%,#07163d 100%);font-family:'Segoe UI',system-ui,sans-serif;color:#EAF6FF}
-.card{text-align:center;padding:40px}
-h1{font-size:34px;font-weight:900;letter-spacing:1px;background:linear-gradient(180deg,#FFF6D6 0%,#FFD47A 40%,#F0912E 58%,#FFD47A 78%,#FFF1C9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
-.sub{color:#FFE0A8;font-weight:700;margin-bottom:22px;letter-spacing:2px}
-a{display:block;margin:14px auto;max-width:320px;padding:16px 24px;border-radius:14px;border:1px solid rgba(255,200,120,.45);background:rgba(255,255,255,.08);color:#EAF6FF;text-decoration:none;font-weight:700;letter-spacing:.5px}
-a:hover{border-color:#FFC87A}
-.stamp{margin-top:24px;font-size:12px;color:#9FC6E0}
+.card{text-align:center;padding:40px;max-width:900px}
+h1{font-size:44px;font-weight:900;letter-spacing:1px;background:linear-gradient(180deg,#FFF6D6 0%,#FFD47A 40%,#F0912E 58%,#FFD47A 78%,#FFF1C9 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.sub{color:#FFE0A8;font-weight:700;margin-bottom:30px;letter-spacing:2px}
+.ask{font-size:22px;font-weight:600;margin-bottom:20px;color:#CDE8F8}
+.salas{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+a{display:block;min-width:230px;padding:26px 30px;border-radius:18px;border:2px solid rgba(255,200,120,.45);background:rgba(255,255,255,.08);color:#EAF6FF;text-decoration:none;font-weight:800;font-size:26px;letter-spacing:.5px;cursor:pointer}
+a:hover{border-color:#FFC87A;background:rgba(255,255,255,.14)}
+.stamp{margin-top:30px;font-size:14px;color:#9FC6E0;line-height:1.6}
 </style></head>
-<body><div class="card"><h1>CAMINO A LA PLAYA</h1><div class="sub">MARTES DE ENERO 2027 · 21:00 HS</div>
-<a href="avellaneda.html">Avellaneda</a><a href="wilde.html">Wilde</a><a href="varela.html">Varela</a>
-<div class="stamp">Se actualiza cada 5 minutos</div></div></body></html>
+<body><div class="card" id="card" style="visibility:hidden">
+<h1>CAMINO A LA PLAYA</h1><div class="sub">MARTES DE ENERO 2027 &middot; 12 A 21 HS</div>
+<div class="ask">Eleg&iacute; la sala de esta pantalla</div>
+<div class="salas"><a data-s="avellaneda">Avellaneda</a><a data-s="wilde">Wilde</a><a data-s="varela">Varela</a></div>
+<div class="stamp">La sala queda guardada en este televisor: la pr&oacute;xima vez entra directo.<br>Para cambiarla, abrir esta misma direcci&oacute;n agregando <b>?reset=1</b> al final.</div>
+</div>
+<script>
+var KEY = 'camino_playa_sala';
+var SALAS = ['avellaneda','wilde','varela'];
+var q = location.search;
+function go(s){ location.replace(s + '.html?cb=' + Date.now()); }
+function guardar(s){ try { localStorage.setItem(KEY, s); } catch (e) {} }
+if (q.indexOf('reset=1') > -1) {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+} else {
+  var m = q.match(/sala=([a-z]+)/), s = null;
+  if (m && SALAS.indexOf(m[1]) > -1) { s = m[1]; }
+  if (!s) { try { var v = localStorage.getItem(KEY); if (SALAS.indexOf(v) > -1) { s = v; } } catch (e) {} }
+  if (s) { guardar(s); go(s); }
+}
+document.getElementById('card').style.visibility = 'visible';
+var links = document.querySelectorAll('a[data-s]');
+for (var i = 0; i < links.length; i++) {
+  links[i].onclick = function (e) { e.preventDefault(); var s = this.getAttribute('data-s'); guardar(s); go(s); };
+}
+</script>
+</body></html>
